@@ -28,6 +28,7 @@ input:focus,select:focus{outline:2px solid #FFC72C;border-color:transparent}
 .res .big{font:700 40px/1.05 Lora,serif}
 .res .big small{font:700 16px Poppins,sans-serif}
 .res .custo{font-weight:700;font-size:20px;margin-top:4px}
+.conta:empty{display:none}
 .conta{background:#1A212F;border-radius:14px;padding:12px 14px;font-size:14px}
 .conta div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #323632}
 .conta div:last-child{border:0}
@@ -45,7 +46,7 @@ footer b{color:#fff}
 <body>
 <main>
   <h1>Quantos blocos vai o <em>seu muro?</em></h1>
-  <p class="sub">Digite as medidas do seu lote. A conta é feita na hora.</p>
+  <p class="sub">Digite as medidas do seu lote e toque em Calcular.</p>
 
   <fieldset>
     <legend>Lados do muro (metros)</legend>
@@ -113,7 +114,6 @@ const fi = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
 const linha = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
 
 function calc() {
-  $('outro').style.display = $('bloco').value === 'outro' ? 'grid' : 'none';
   const ids = ['frente','fundo','ladoE','ladoD','altura','p1l','p1a','p2l','p2a','junta','perda','preco'];
   if ($('bloco').value === 'outro') ids.push('bc', 'ba');
   const v = {}; for (const i of ids) v[i] = num(i);
@@ -147,13 +147,19 @@ function calc() {
     linha(`Com ${f(v.perda, 0)}% de perda`, fi(comPerda)) +
     linha(`× R$ ${f(v.preco)}`, `R$ ${f(custo)}`);
 }
-document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', calc));
+function limpar() {
+  $('outro').style.display = $('bloco').value === 'outro' ? 'grid' : 'none';
+  $('rBlocos').innerHTML = '<small>Toque em Calcular</small>';
+  $('rCusto').textContent = 'O resultado aparece aqui.';
+  $('conta').innerHTML = '';
+}
+document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', limpar));
 $('calcular').addEventListener('click', () => {
   document.activeElement.blur(); calc();
   const r = $('res'); r.classList.remove('pisca'); void r.offsetWidth; r.classList.add('pisca');
   r.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-calc();
+limpar();
 </script>
 </body>
 </html>
