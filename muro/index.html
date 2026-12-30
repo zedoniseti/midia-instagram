@@ -35,6 +35,9 @@ input:focus,select:focus{outline:2px solid #FFC72C;border-color:transparent}
 .aviso{font-size:13px;color:#BEC0BA;margin:14px 0}
 .erro{color:#ff8a80;font-weight:700}
 a.cta{display:block;text-align:center;background:#FFC72C;color:#121823;font-weight:700;font-size:17px;text-decoration:none;padding:14px;border-radius:9999px;margin:18px 0 10px}
+button.calc{display:block;width:100%;background:#FFC72C;color:#121823;font:700 19px Poppins,sans-serif;border:0;border-radius:9999px;padding:15px;margin:4px 0 0;cursor:pointer}
+.res.pisca{animation:p .6s}
+@keyframes p{0%{transform:scale(.97)}100%{transform:scale(1)}}
 footer{text-align:center;font-size:13px;color:#BEC0BA}
 footer b{color:#fff}
 </style>
@@ -88,7 +91,9 @@ footer b{color:#fff}
     <label>Preço do bloco (R$)<input id="preco" inputmode="decimal" value="5,00"></label>
   </fieldset>
 
-  <div class="res" aria-live="polite">
+  <button class="calc" id="calcular" type="button">Calcular</button>
+
+  <div class="res" id="res" aria-live="polite">
     <div class="big" id="rBlocos">–</div>
     <div class="custo" id="rCusto">–</div>
   </div>
@@ -143,6 +148,11 @@ function calc() {
     linha(`× R$ ${f(v.preco)}`, `R$ ${f(custo)}`);
 }
 document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', calc));
+$('calcular').addEventListener('click', () => {
+  document.activeElement.blur(); calc();
+  const r = $('res'); r.classList.remove('pisca'); void r.offsetWidth; r.classList.add('pisca');
+  r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 calc();
 </script>
 </body>
