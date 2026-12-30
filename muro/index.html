@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantos blocos vai o seu muro? | @eng.josedoniseti</title>
+<meta name="description" content="Calculadora de blocos para muro: digite as medidas do seu lote e veja quantos blocos comprar, com perda e custo.">
+<style>
+@font-face{font-family:Lora;src:url(fontes/Lora.ttf);font-weight:400 700}
+@font-face{font-family:Lora;src:url(fontes/Lora-Italic.ttf);font-style:italic;font-weight:400 700}
+@font-face{font-family:Poppins;src:url(fontes/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:Poppins;src:url(fontes/Poppins-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#121823;color:#fff;font:16px/1.45 Poppins,system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:22px 18px 40px}
+h1{font:700 30px/1.15 Lora,serif;margin:6px 0 8px}
+h1 em{color:#FFC72C}
+.sub{color:#BEC0BA;margin:0 0 20px;font-size:15px}
+fieldset{border:0;background:#1A212F;border-radius:14px;padding:14px 14px 6px;margin:0 0 14px}
+legend{float:left;width:100%;font-weight:700;color:#FFC72C;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;clear:both}
+label{display:block;font-size:13px;color:#BEC0BA;margin-bottom:8px}
+input,select{display:block;width:100%;margin-top:4px;padding:11px 10px;font:700 18px Poppins,sans-serif;color:#fff;background:#121823;border:1px solid #323632;border-radius:10px}
+input:focus,select:focus{outline:2px solid #FFC72C;border-color:transparent}
+.dica{font-size:12px;color:#BEC0BA;margin:0 0 8px;clear:both}
+#outro{display:none}
+.res{background:#FFC72C;color:#121823;border-radius:14px;padding:16px;margin:18px 0 14px}
+.res .big{font:700 40px/1.05 Lora,serif}
+.res .big small{font:700 16px Poppins,sans-serif}
+.res .custo{font-weight:700;font-size:20px;margin-top:4px}
+.conta{background:#1A212F;border-radius:14px;padding:12px 14px;font-size:14px}
+.conta div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #323632}
+.conta div:last-child{border:0}
+.conta b{white-space:nowrap}
+.aviso{font-size:13px;color:#BEC0BA;margin:14px 0}
+.erro{color:#ff8a80;font-weight:700}
+a.cta{display:block;text-align:center;background:#FFC72C;color:#121823;font-weight:700;font-size:17px;text-decoration:none;padding:14px;border-radius:9999px;margin:18px 0 10px}
+footer{text-align:center;font-size:13px;color:#BEC0BA}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <h1>Quantos blocos vai o <em>seu muro?</em></h1>
+  <p class="sub">Digite as medidas do seu lote. A conta é feita na hora.</p>
+
+  <fieldset>
+    <legend>Lados do muro (metros)</legend>
+    <p class="dica">Lado que não vai ter muro: deixe 0.</p>
+    <div class="grid">
+      <label>Frente<input id="frente" inputmode="decimal" value="10"></label>
+      <label>Fundo<input id="fundo" inputmode="decimal" value="10"></label>
+      <label>Lateral esquerda<input id="ladoE" inputmode="decimal" value="20"></label>
+      <label>Lateral direita<input id="ladoD" inputmode="decimal" value="20"></label>
+    </div>
+    <label>Altura do muro<input id="altura" inputmode="decimal" value="2"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Portões e aberturas (metros)</legend>
+    <p class="dica">Sem portão: deixe 0.</p>
+    <div class="grid">
+      <label>Portão 1 – largura<input id="p1l" inputmode="decimal" value="3"></label>
+      <label>Portão 1 – altura<input id="p1a" inputmode="decimal" value="2"></label>
+      <label>Portão 2 – largura<input id="p2l" inputmode="decimal" value="0"></label>
+      <label>Portão 2 – altura<input id="p2a" inputmode="decimal" value="0"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Bloco</legend>
+    <label>Tipo de bloco
+      <select id="bloco">
+        <option value="39x19" selected>Concreto 14 × 19 × 39</option>
+        <option value="39x19b">Concreto 9 × 19 × 39</option>
+        <option value="39x19c">Concreto 19 × 19 × 39</option>
+        <option value="outro">Outro (digitar medidas)</option>
+      </select>
+    </label>
+    <div id="outro" class="grid">
+      <label>Comprimento (cm)<input id="bc" inputmode="decimal" value="39"></label>
+      <label>Altura (cm)<input id="ba" inputmode="decimal" value="19"></label>
+    </div>
+    <div class="grid">
+      <label>Junta de massa (cm)<input id="junta" inputmode="decimal" value="1"></label>
+      <label>Perda (%)<input id="perda" inputmode="decimal" value="5"></label>
+    </div>
+    <label>Preço do bloco (R$)<input id="preco" inputmode="decimal" value="5,00"></label>
+  </fieldset>
+
+  <div class="res" aria-live="polite">
+    <div class="big" id="rBlocos">–</div>
+    <div class="custo" id="rCusto">–</div>
+  </div>
+
+  <div class="conta" id="conta"></div>
+
+  <p class="aviso">Estimativa só dos blocos. Não entram fundação, pilares, canaleta, argamassa nem mão de obra. O preço do bloco muda de loja para loja: confira na sua região. Para a obra, procure um engenheiro.</p>
+
+  <a class="cta" href="https://ig.me/m/eng.josedoniseti">Quer ajuda com a sua obra? Chama no Direct →</a>
+  <footer><b>José Doniseti</b> · Eng. Civil · CREA 5068891394<br>Corretor · CRECI 318782-F · Fartura/SP<br>@eng.josedoniseti</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const num = id => { let t = String($(id).value).trim(); if (t === '') return 0; if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); const v = Number(t); return isFinite(v) && v >= 0 ? v : NaN; };
+const f = (n, d = 2) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fi = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+const linha = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
+
+function calc() {
+  $('outro').style.display = $('bloco').value === 'outro' ? 'grid' : 'none';
+  const ids = ['frente','fundo','ladoE','ladoD','altura','p1l','p1a','p2l','p2a','junta','perda','preco'];
+  if ($('bloco').value === 'outro') ids.push('bc', 'ba');
+  const v = {}; for (const i of ids) v[i] = num(i);
+  const ruim = ids.filter(i => isNaN(v[i]));
+  if (ruim.length) { $('rBlocos').innerHTML = '<span class="erro">Confira os números</span>'; $('rCusto').textContent = 'Use só números, com vírgula ou ponto.'; $('conta').innerHTML = ''; return; }
+
+  const comp = $('bloco').value === 'outro' ? v.bc : 39, alt = $('bloco').value === 'outro' ? v.ba : 19;
+  const contorno = v.frente + v.fundo + v.ladoE + v.ladoD;
+  const areaMuro = contorno * v.altura;
+  const areaVaos = v.p1l * v.p1a + v.p2l * v.p2a;
+  const areaLiq = areaMuro - areaVaos;
+  const porM2 = 10000 / ((comp + v.junta) * (alt + v.junta));
+  if (!(comp + v.junta > 0 && alt + v.junta > 0) || areaLiq <= 0) {
+    $('rBlocos').innerHTML = '<span class="erro">Confira as medidas</span>';
+    $('rCusto').textContent = areaLiq <= 0 ? 'Os portões estão maiores que o muro.' : 'Medida do bloco inválida.';
+    $('conta').innerHTML = ''; return;
+  }
+  const semPerda = areaLiq * porM2;
+  const comPerda = Math.ceil(semPerda * (1 + v.perda / 100) - 1e-9);
+  const custo = comPerda * v.preco;
+
+  $('rBlocos').innerHTML = `${fi(comPerda)} <small>blocos</small>`;
+  $('rCusto').textContent = `R$ ${f(custo)} só de bloco`;
+  $('conta').innerHTML =
+    linha('Contorno', `${f(contorno)} m`) +
+    linha(`Área de muro (× ${f(v.altura)} m)`, `${f(areaMuro)} m²`) +
+    linha('Menos portões', `− ${f(areaVaos)} m²`) +
+    linha('Área de blocos', `${f(areaLiq)} m²`) +
+    linha(`Bloco com junta: ${f(comp + v.junta, 1)} × ${f(alt + v.junta, 1)} cm`, `${f(porM2)} por m²`) +
+    linha('Blocos sem perda', fi(Math.ceil(semPerda - 1e-9))) +
+    linha(`Com ${f(v.perda, 0)}% de perda`, fi(comPerda)) +
+    linha(`× R$ ${f(v.preco)}`, `R$ ${f(custo)}`);
+}
+document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
